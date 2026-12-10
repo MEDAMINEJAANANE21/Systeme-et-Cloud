@@ -9,14 +9,13 @@ public class MySemaphore {
     }
 
     synchronized void acquire() throws InterruptedException {
-        counter--;
-        if (counter < 0)
+        while (0 == counter)
             wait();
+        counter--;
     }
 
     synchronized void release() {
         counter++;
-        if (counter <= 0)
-            notify();
+        notify();
     }
 }
