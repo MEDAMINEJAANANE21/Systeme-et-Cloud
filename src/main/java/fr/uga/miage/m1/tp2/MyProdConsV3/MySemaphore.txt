@@ -1,0 +1,24 @@
+
+class Semaphore {
+    private int counter;
+
+    Semaphore() {
+        counter = 0;
+    }
+
+    Semaphore(int initalEmptySlots) {
+        counter = initalEmptySlots;
+    }
+
+    synchronized void aquire() throws InterruptedException {
+        counter--;
+        if (counter < 0)
+            wait();
+    }
+
+    synchronized void release() {
+        counter++;
+        if (counter >= 0)
+            notify();
+    }
+}
