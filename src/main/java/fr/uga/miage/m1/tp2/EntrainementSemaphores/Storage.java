@@ -5,9 +5,9 @@ import java.util.concurrent.Semaphore;
 // Entrainement examen II.3 : tampon producteurs-consommateurs avec des semaphores (TP2 3.5)
 public class Storage {
     private final Buffer buffer;
-    Semaphore mutex;
-    Semaphore empty;
-    Semaphore full;
+    private final Semaphore mutex;
+    private final Semaphore empty;
+    private final Semaphore full;
 
     Storage(int taille) {
         this.buffer = new Buffer(taille);
